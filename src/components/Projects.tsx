@@ -1,104 +1,116 @@
-"use client";
+import { ArrowUpRight } from "lucide-react";
+import { PortfolioContent } from "@/data/portfolio";
 
-import { useState } from "react";
-import { ExternalLink, Github } from "lucide-react";
-import { portfolioData } from "@/data/portfolio";
+interface ProjectsProps {
+  section: PortfolioContent["projectsSection"];
+}
 
-const categories = ["Todos", "Full Stack", "Frontend"] as const;
-
-export function Projects() {
-  const [selected, setSelected] =
-    useState<(typeof categories)[number]>("Todos");
-
-  const filtered =
-    selected === "Todos"
-      ? portfolioData.projects
-      : portfolioData.projects.filter((p) => p.category === selected);
-
+export function Projects({ section }: ProjectsProps) {
   return (
-    <section id="projetos" className="border-t border-zinc-800/80 py-20">
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-accent-light">
-              Portfólio
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Projetos em Destaque
-            </h2>
-          </div>
-
-          <div className="flex gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelected(cat)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  selected === cat
-                    ? "bg-accent text-white"
-                    : "border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-white"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+    <section id="projetos" className="py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mb-10 flex items-baseline gap-3">
+          <span className="font-mono text-xs text-purple-400">
+            {section.number}
+          </span>
+          <h2 className="font-serif text-3xl text-white sm:text-4xl">
+            {section.title}
+          </h2>
+          <div className="ml-4 hidden h-px flex-1 bg-purple-500/15 sm:block" />
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {filtered.map((project) => (
+        <div className="grid gap-6 md:grid-cols-2">
+          {section.items.map((project) => (
             <article
               key={project.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition-colors hover:border-zinc-700"
+              className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:p-7 transition-colors ${
+                project.featured
+                  ? "border-purple-500/30 bg-gradient-to-b from-[#170e2e] to-[#0d081a] hover:border-purple-400/50"
+                  : "border-purple-500/15 bg-[#0e091b]/90 hover:border-purple-500/35"
+              }`}
             >
-              <div
-                className={`h-36 bg-gradient-to-br ${project.gradient} flex items-end p-5`}
-              >
-                <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-0.5 font-mono text-[11px] text-zinc-200 backdrop-blur-sm">
-                  {project.category}
-                </span>
-              </div>
+              {project.pokeballDecoration && (
+                <svg
+                  viewBox="0 0 120 120"
+                  className="pointer-events-none absolute -right-4 -bottom-4 h-32 w-32 text-purple-400/20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="60" cy="60" r="48" />
+                  <line x1="12" y1="60" x2="46" y2="60" />
+                  <line x1="74" y1="60" x2="108" y2="60" />
+                  <circle cx="60" cy="60" r="14" />
+                </svg>
+              )}
 
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-lg font-semibold text-white group-hover:text-accent-light transition-colors">
-                  {project.title}
+              <div>
+                {project.featured && (
+                  <span className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-500/20 px-3 py-1 font-mono text-[11px] text-purple-200">
+                    <span className="h-1.5 w-1.5 rounded-full bg-purple-300" />
+                    {section.featuredBadge}
+                  </span>
+                )}
+
+                <h3
+                  className={`font-serif tracking-tight text-white ${
+                    project.featured ? "text-3xl sm:text-4xl" : "text-xl font-sans font-bold"
+                  }`}
+                >
+                  {project.title}{" "}
+                  {project.titleItalicPart && (
+                    <span className="italic text-purple-300">
+                      {project.titleItalicPart}
+                    </span>
+                  )}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
+
+                {project.subtitle && (
+                  <p className="mt-2 font-mono text-xs leading-relaxed text-zinc-400">
+                    {project.subtitle}
+                  </p>
+                )}
+
+                <p className="mt-4 text-sm leading-relaxed text-zinc-300">
                   {project.description}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-zinc-800/80 px-2 py-0.5 font-mono text-[11px] text-zinc-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                {project.bullets && project.bullets.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-sm text-zinc-400">
+                    {project.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2">
+                        <span className="text-purple-400">—</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-                <div className="mt-5 flex items-center gap-4 border-t border-zinc-800/80 pt-4 text-xs font-medium text-zinc-300">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                {project.githubUrl && (
+                  <div className="mt-5">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-purple-300"
+                    >
+                      {section.githubLabel}
+                      <ArrowUpRight className="h-4 w-4 text-purple-400" />
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-purple-500/20 bg-[#18102e] px-3 py-1 font-mono text-[11px] text-purple-200/90"
                   >
-                    <Github className="h-3.5 w-3.5" />
-                    Código
-                  </a>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-light"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Demo
-                  </a>
-                </div>
+                    {tag}
+                  </span>
+                ))}
               </div>
             </article>
           ))}

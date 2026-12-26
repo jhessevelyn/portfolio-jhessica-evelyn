@@ -7,13 +7,15 @@ html {
 }
 
 body {
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: #07040f;
+  background-image: radial-gradient(rgba(168, 85, 247, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #f4f4f5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(139, 92, 246, 0.35);
+  background-color: rgba(168, 85, 247, 0.35);
   color: #ffffff;
 }

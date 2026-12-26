@@ -9,16 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#09090b",
-        surface: "#18181b",
+        background: "#07040f",
+        surface: "#0f091d",
+        card: "#120b24",
         accent: {
-          DEFAULT: "#8b5cf6",
-          light: "#a78bfa",
-          dark: "#7c3aed",
+          DEFAULT: "#9333ea",
+          light: "#a855f7",
+          bright: "#c084fc",
+          dark: "#7e22ce",
         },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
     },

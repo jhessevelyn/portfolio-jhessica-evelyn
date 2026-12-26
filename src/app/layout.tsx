@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { portfolioData } from "@/data/portfolio";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,12 +12,20 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+
 export const metadata: Metadata = {
-  title: `${portfolioData.name} | ${portfolioData.role}`,
-  description: portfolioData.headline,
+  title: "Jhessica Evelyn | Desenvolvedora Backend/Full-Stack & IA Generativa",
+  description:
+    "Experiência em projetos freelancer e autônomos desde 2019. Trabalho com backend, full-stack e IA Generativa — de APIs em Python a assistentes com RAG e respostas com fontes citadas.",
   openGraph: {
-    title: `${portfolioData.name} | ${portfolioData.role}`,
-    description: portfolioData.headline,
+    title: "Jhessica Evelyn | Desenvolvedora Backend/Full-Stack & IA Generativa",
+    description:
+      "Desenvolvedora Backend/Full-Stack | Python · FastAPI · React | IA Generativa — RAG, LangChain, OpenAI",
     type: "website",
   },
 };
@@ -29,7 +36,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${inter.variable} ${jetbrainsMono.variable} ${playfair.variable}`}
+    >
       <body className="font-sans bg-background text-zinc-100 antialiased">
         {children}
       </body>

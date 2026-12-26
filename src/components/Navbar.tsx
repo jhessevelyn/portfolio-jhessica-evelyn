@@ -1,74 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { portfolioData } from "@/data/portfolio";
+import { Locale, PortfolioContent } from "@/data/portfolio";
 
-const navLinks = [
-  { label: "Sobre", href: "#sobre" },
-  { label: "Stack", href: "#stack" },
-  { label: "Projetos", href: "#projetos" },
-  { label: "Experiência", href: "#experiencia" },
-  { label: "Contato", href: "#contato" },
-];
+interface NavbarProps {
+  locale: Locale;
+  onChangeLocale: (locale: Locale) => void;
+  nav: PortfolioContent["nav"];
+}
 
-export function Navbar() {
-  const [open, setOpen] = useState(false);
-
+export function Navbar({ locale, onChangeLocale, nav }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a
-          href="#"
-          className="font-mono text-sm font-semibold tracking-tight text-white transition-colors hover:text-accent-light"
-        >
-          {portfolioData.brand}
-        </a>
-
-        <nav className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-zinc-400 transition-colors hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+    <header className="sticky top-0 z-50 border-b border-purple-500/10 bg-[#07040f]/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <nav className="flex items-center gap-6 text-sm text-zinc-300">
+          <a
+            href="#projetos"
+            className="transition-colors hover:text-purple-300"
+          >
+            {nav.projects}
+          </a>
+          <a href="#stack" className="transition-colors hover:text-purple-300">
+            {nav.stack}
+          </a>
+          <a
+            href="#formacao"
+            className="transition-colors hover:text-purple-300"
+          >
+            {nav.education}
+          </a>
           <a
             href="#contato"
-            className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
+            className="transition-colors hover:text-purple-300"
           >
-            Falar comigo
+            {nav.contact}
           </a>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white md:hidden"
-          aria-label="Abrir menu"
+        <div
+          className="inline-flex items-center rounded-full border border-purple-500/25 bg-[#120b24] p-0.5 text-xs font-medium"
+          role="group"
+          aria-label="Language"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <button
+            type="button"
+            onClick={() => onChangeLocale("pt")}
+            className={`rounded-full px-3 py-1 transition-all ${
+              locale === "pt"
+                ? "bg-purple-600 text-white shadow-[0_0_14px_rgba(168,85,247,0.55)]"
+                : "text-zinc-400 hover:text-zinc-200"
+            }`}
+          >
+            PT
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeLocale("en")}
+            className={`rounded-full px-3 py-1 transition-all ${
+              locale === "en"
+                ? "bg-purple-600 text-white shadow-[0_0_14px_rgba(168,85,247,0.55)]"
+                : "text-zinc-400 hover:text-zinc-200"
+            }`}
+          >
+            EN
+          </button>
+        </div>
       </div>
-
-      {open && (
-        <nav className="border-t border-zinc-800 bg-background px-6 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="text-sm text-zinc-300 transition-colors hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-      )}
     </header>
   );
 }

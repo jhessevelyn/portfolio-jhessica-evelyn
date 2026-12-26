@@ -1,32 +1,41 @@
-import { portfolioData } from "@/data/portfolio";
+import { PortfolioContent } from "@/data/portfolio";
 
-export function TechStack() {
+interface TechStackProps {
+  section: PortfolioContent["stackSection"];
+}
+
+export function TechStack({ section }: TechStackProps) {
   return (
-    <section id="stack" className="border-t border-zinc-800/80 py-20">
-      <div className="mx-auto max-w-5xl px-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-accent-light">
-          Tecnologias
-        </p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Minha Stack Principal
-        </h2>
+    <section id="stack" className="py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mb-10 flex items-baseline gap-3">
+          <span className="font-mono text-xs text-purple-400">
+            {section.number}
+          </span>
+          <h2 className="font-serif text-3xl text-white sm:text-4xl">
+            {section.title}
+          </h2>
+          <div className="ml-4 hidden h-px flex-1 bg-purple-500/15 sm:block" />
+        </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {portfolioData.skills.map((group) => (
+        <div className="grid gap-6 md:grid-cols-2">
+          {section.categories.map((category) => (
             <div
-              key={group.category}
-              className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6"
+              key={category.title}
+              className="rounded-2xl border border-purple-500/15 bg-[#0e091b]/90 p-6 transition-colors hover:border-purple-500/35"
             >
-              <h3 className="text-base font-semibold text-white">
-                {group.category}
+              <h3 className="flex items-center gap-2.5 text-sm font-semibold text-white">
+                <span className="inline-block h-0.5 w-3 bg-purple-400" />
+                {category.title}
               </h3>
+
               <div className="mt-4 flex flex-wrap gap-2">
-                {group.items.map((skill) => (
+                {category.items.map((item) => (
                   <span
-                    key={skill}
-                    className="rounded-lg border border-zinc-800 bg-zinc-950/80 px-3 py-1.5 font-mono text-xs text-zinc-300"
+                    key={item}
+                    className="rounded-full border border-purple-500/20 bg-[#170f2b] px-3 py-1.5 font-mono text-xs text-zinc-200"
                   >
-                    {skill}
+                    {item}
                   </span>
                 ))}
               </div>
